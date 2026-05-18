@@ -1,0 +1,27 @@
+# Example pricing config for Brais's OpenClaw fleet.
+# Run `ollacost init` to generate a fresh starter — this file is illustrative.
+
+cloud:
+  default: claude-sonnet-4-6
+  models:
+    claude-sonnet-4-6:   { input: 3.00,  output: 15.00 }
+    claude-opus-4-6:     { input: 15.00, output: 75.00 }
+    claude-haiku-4-5:    { input: 1.00,  output: 5.00  }
+    gpt-4o:              { input: 2.50,  output: 10.00 }
+    gpt-4o-mini:         { input: 0.15,  output: 0.60  }
+    gemini-2-5-pro:      { input: 1.25,  output: 10.00 }
+    deepseek-chat:       { input: 0.27,  output: 1.10  }
+
+power:
+  # ConEd Brooklyn marginal rate, 2026 ballpark — replace with your own.
+  rate_usd_per_kwh: 0.24
+
+  default: { idle_w: 50, active_w: 200 }
+
+  nodes:
+    # Corsair i300 — 192GB DDR5, dual-CPU, no dGPU. Heavy active draw under load.
+    corsair:   { idle_w: 80, active_w: 380 }
+    # Mac Studio M2 Ultra 64GB — efficient unified memory, low draw.
+    macstudio: { idle_w: 40, active_w: 180 }
+    # Alienware m18 — 4090 mobile, big swing between idle and inference load.
+    alienware: { idle_w: 65, active_w: 520 }
